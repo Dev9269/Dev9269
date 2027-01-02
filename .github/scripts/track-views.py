@@ -17,9 +17,11 @@ BADGE_URL = "https://komarev.com/ghpvc/?username=dev9269"
 def fetch_view_count():
     with urlopen(BADGE_URL, timeout=10) as resp:
         svg = resp.read().decode("utf-8")
-    match = re.search(r">(\d+)<", svg)
-    if match:
-        return int(match.group(1))
+    matches = re.findall(r">([\d,]+)<", svg)
+    for raw in matches:
+        digits = raw.replace(",", "")
+        if digits.isdigit():
+            return int(digits)
     return None
 
 
